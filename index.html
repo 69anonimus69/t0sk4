@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>DJ t0sk4 Party</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0a0a0a; font-family: 'Arial Black', sans-serif; }
+
+        .club {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            background: radial-gradient(circle at center, #2e004f 0%, #050505 100%);
+            position: relative;
+        }
+
+        /* ОБНОВЛЕННАЯ НАДПИСЬ */
+        .title {
+            position: absolute;
+            top: 25px;
+            color: #fff;
+            font-size: 55px;
+            text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 40px #ff00ff;
+            z-index: 100;
+            letter-spacing: 5px;
+            animation: pulseText 1.5s infinite alternate;
+        }
+        @keyframes pulseText {
+            from { transform: scale(1); opacity: 0.9; }
+            to { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* ДИСКО-ШАР */
+        .disco-ball {
+            position: absolute; top: -10px; width: 120px; height: 120px;
+            background: #fff; border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255,255,255,0.5);
+            animation: rotateBall 5s infinite linear;
+            background-image: repeating-conic-gradient(#ccc 0% 5%, #fff 5% 10%);
+        }
+        @keyframes rotateBall { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+        /* КАПИБАРА-ДИДЖЕЙ */
+        .capy-dj {
+            position: absolute; bottom: 200px; width: 250px; height: 250px;
+            display: flex; flex-direction: column; align-items: center; z-index: 30;
+        }
+        .capy-head {
+            width: 140px; height: 120px; background: #8d6e63; border-radius: 50px;
+            position: relative; top: 40px; z-index: 2; border: 3px solid #5d4037;
+        }
+        .capy-ear { width: 30px; height: 35px; background: #ff80ab; border-radius: 50%; position: absolute; top: -15px; border: 4px solid #8d6e63; }
+        .capy-eye { width: 25px; height: 30px; background: #000; border-radius: 50%; position: absolute; top: 30px; }
+        .capy-eye::after { content:''; position: absolute; width: 10px; height: 10px; background: #fff; border-radius: 50%; top: 4px; left: 4px; }
+        .capy-nose { width: 35px; height: 22px; background: #3e2723; border-radius: 10px; position: absolute; top: 65px; left: 52px; }
+        .capy-mustache { position: absolute; width: 50px; height: 2px; background: #fff; top: 80px; opacity: 0.5; }
+        .capy-body { width: 200px; height: 140px; background: #8d6e63; border-radius: 80px 80px 30px 30px; border: 3px solid #5d4037; }
+
+        /* ПУЛЬТ */
+        .booth {
+            width: 500px; height: 140px; background: #1a1a1a;
+            border: 5px solid #00ffff; border-radius: 15px;
+            display: flex; justify-content: space-around; align-items: center;
+            box-shadow: 0 0 30px #00ffff; z-index: 50; margin-bottom: 20px;
+        }
+        .record { width: 100px; height: 100px; background: repeating-radial-gradient(#000, #333 10%); border-radius: 50%; animation: spin 0.8s infinite linear; border: 2px solid #fff; }
+        @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+        /* ТАНЦУЮЩАЯ ТОЛПА */
+        .crowd {
+            position: absolute; bottom: 0; width: 100%; height: 180px;
+            display: flex; justify-content: space-around; align-items: flex-end; z-index: 60;
+        }
+        .animal { width: 110px; height: 130px; position: relative; animation: dance 0.6s infinite alternate ease-in-out; }
+        @keyframes dance { from { transform: translateY(0); } to { transform: translateY(-45px); } }
+
+        /* ЗВЕРИ */
+        .face { width: 90px; height: 80px; border-radius: 50%; position: absolute; top: 0; border: 2px solid rgba(0,0,0,0.1); }
+        .ear { width: 30px; height: 30px; border-radius: 50%; position: absolute; top: -12px; }
+        .eye { width: 12px; height: 12px; background: #000; border-radius: 50%; position: absolute; top: 25px; }
+
+        .cat { background: #fff; } .cat .ear { background: #fff; }
+        .panda { background: #fff; border: 3px solid #000; } .panda .ear { background: #000; }
+        .frog { background: #4caf50; } .frog .eye { width: 18px; height: 18px; top: -8px; background: #fff; border: 2px solid #000; }
+        .fox { background: #ff9800; } .fox .ear { background: #ff9800; transform: rotate(45deg); border-radius: 5px; }
+
+    </style>
+</head>
+<body>
+
+<div class="club">
+    <div class="title">DJ t0sk4</div>
+    <div class="disco-ball"></div>
+
+    <!-- DJ Капибара -->
+    <div class="capy-dj">
+        <div class="capy-head">
+            <div class="capy-ear" style="left: -10px;"></div>
+            <div class="capy-ear" style="right: -10px;"></div>
+            <div class="capy-eye" style="left: 25px;"></div>
+            <div class="capy-eye" style="right: 25px;"></div>
+            <div class="capy-mustache" style="left: -30px; transform: rotate(-10deg);"></div>
+            <div class="capy-mustache" style="right: -30px; transform: rotate(10deg);"></div>
+            <div class="capy-nose"></div>
+        </div>
+        <div class="capy-body"></div>
+    </div>
+
+    <!-- Пульт -->
+    <div class="booth">
+        <div class="record"></div>
+        <div style="width: 70px; height: 90px; background: #222; border-radius: 5px; display: flex; flex-direction: column; justify-content: space-around; align-items: center;">
+            <div style="width: 50px; height: 8px; background: #39ff14; box-shadow: 0 0 10px #39ff14;"></div>
+            <div style="width: 50px; height: 8px; background: #ff00ff; box-shadow: 0 0 10px #ff00ff;"></div>
+        </div>
+        <div class="record"></div>
+    </div>
+
+    <!-- Большая толпа -->
+    <div class="crowd">
+        <div class="animal" style="animation-delay: 0s;">
+            <div class="face cat">
+                <div class="ear" style="left:0"></div><div class="ear" style="right:0"></div>
+                <div class="eye" style="left:20px"></div><div class="eye" style="right:20px"></div>
+                <div style="width:8px; height:5px; background:pink; position:absolute; top:45px; left:41px; border-radius: 50%;"></div>
+            </div>
+        </div>
+        <div class="animal" style="animation-delay: 0.2s;">
+            <div class="face panda">
+                <div class="ear" style="left:0"></div><div class="ear" style="right:0"></div>
+                <div class="eye" style="left:20px; border:6px solid #000; top: 20px;"></div>
+                <div class="eye" style="right:20px; border:6px solid #000; top: 20px;"></div>
+            </div>
+        </div>
+        <div class="animal" style="animation-delay: 0.1s;">
+            <div class="face frog">
+                <div class="eye" style="left:15px"></div><div class="eye" style="right:15px"></div>
+                <div style="width:40px; height:15px; border-bottom: 3px solid #000; position:absolute; top:45px; left:25px; border-radius:50%"></div>
+            </div>
+        </div>
+        <div class="animal" style="animation-delay: 0.3s;">
+            <div class="face fox">
+                <div class="ear" style="left:5px"></div><div class="ear" style="right:5px"></div>
+                <div class="eye" style="left:20px"></div><div class="eye" style="right:20px"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
